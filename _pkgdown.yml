@@ -1,0 +1,29 @@
+url: https://peretsnkoji.github.io/rdcGeoR/
+
+template:
+  bootstrap: 5
+
+reference:
+- title: Cartographie
+  desc: Produire des cartes du pays et de ses provinces
+  contents:
+  - carte_rdc
+  - carte_provinces
+  - carte_province
+  - carte_interactive_provinces
+  - carte_choroplethe
+- title: Données et géométries
+  desc: Données de référence et limites administratives
+  contents:
+  - provinces_rdc
+  - provinces_rdc_data
+  - geometries_rdc
+  - vider_cache_rdc
+- title: Exploration des provinces
+  contents:
+  - liste_provinces
+  - chercher_province
+- title: Outils
+  contents:
+  - theme_rdc
+  - exporter_carte

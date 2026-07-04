@@ -1,0 +1,118 @@
+---
+title: "Cartographier les provinces de la RDC"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Cartographier les provinces de la RDC}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 6,
+  fig.height = 5
+)
+```
+
+```{r setup}
+library(rdcGeoR)
+```
+
+Cette vignette suit un cas d'usage complet : **représenter la superficie des
+26 provinces de la République Démocratique du Congo sur une carte
+choroplèthe**, puis exporter le résultat.
+
+## 1. Explorer les données de référence (hors ligne)
+
+`rdcGeoR` embarque un tableau de référence des 26 provinces issues du
+découpage administratif de 2015 : chef-lieu, code ISO 3166-2, superficie et
+province d'origine.
+
+```{r}
+head(provinces_rdc())
+```
+
+Quelles sont les cinq plus grandes provinces ?
+
+```{r}
+d <- provinces_rdc()
+head(d[order(-d$superficie_km2), c("province", "superficie_km2")], 5)
+```
+
+La recherche de provinces est insensible à la casse, aux accents et aux
+tirets — pratique pour nettoyer des données saisies à la main :
+
+```{r}
+chercher_province("kasai")
+chercher_province("mai ndombe")
+```
+
+## 2. La carte nationale (hors ligne)
+
+Le contour du pays est embarqué dans le paquet (source : Natural Earth,
+domaine public) : aucune connexion n'est nécessaire.
+
+```{r carte-pays}
+carte_rdc()
+```
+
+## 3. La carte choroplèthe : jointure automatique
+
+C'est la fonctionnalité centrale du paquet : `carte_choroplethe()` accepte un
+simple `data.frame` contenant une colonne `province` et le **joint
+automatiquement** aux géométries des provinces. Nul besoin de manipuler des
+objets spatiaux soi-même.
+
+Les géométries des provinces sont téléchargées une seule fois depuis le
+[COD-AB](https://data.humdata.org/dataset/cod-ab-cod), les limites
+administratives officielles de référence diffusées par OCHA (toponymie
+validée par l'INS), puis conservées dans un cache local persistant : les
+appels suivants fonctionnent hors ligne.
+
+```{r, eval = FALSE}
+# Superficie des provinces, directement depuis les donnees embarquees :
+carte_choroplethe(provinces_rdc(), "superficie_km2")
+```
+
+Le même mécanisme fonctionne avec vos propres données. Par exemple, avec un
+tableau de résultats d'enquête par province :
+
+```{r, eval = FALSE}
+enquete <- data.frame(
+  province = c("Kinshasa", "Nord-Kivu", "kasai central"),  # accents libres
+  taux = c(0.62, 0.48, 0.55)
+)
+carte_choroplethe(enquete, "taux")
+```
+
+## 4. Autres cartes
+
+```{r, eval = FALSE}
+# Les 26 provinces colorees
+carte_provinces()
+
+# Une province seule
+carte_province("Nord-Kivu")
+
+# Carte interactive (leaflet), avec etiquettes au survol
+carte_interactive_provinces()
+```
+
+## 5. Exporter
+
+```{r, eval = FALSE}
+carte <- carte_choroplethe(provinces_rdc(), "superficie_km2")
+exporter_carte(carte, "superficie_provinces.png", largeur = 8, hauteur = 7)
+```
+
+## Gestion du cache
+
+Les géométries téléchargées sont conservées dans un répertoire utilisateur
+standard. Pour le vider (forcer un nouveau téléchargement, libérer de
+l'espace) :
+
+```{r, eval = FALSE}
+vider_cache_rdc()
+```

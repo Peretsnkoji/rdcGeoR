@@ -1,0 +1,49 @@
+Package: rdcGeoR
+Title: Cartographie et Données Géographiques de la République Démocratique du
+    Congo
+Version: 0.1.0
+Authors@R:
+    person("Perets", "NKOJI", , "peretsnkoji@gmail.com",
+           role = c("aut", "cre"))
+Description: Outils pour visualiser, explorer et analyser les données
+    géographiques de la République Démocratique du Congo (RDC) : cartes du
+    pays et de ses 26 provinces avec 'ggplot2' et 'leaflet', cartes
+    choroplèthes avec jointure automatique sur les noms de provinces,
+    recherche insensible aux accents, et données de référence embarquées
+    (chefs-lieux, codes ISO 3166-2, superficies, anciennes provinces ;
+    source des superficies : INS, Annuaire statistique RDC 2020). Le
+    contour national embarqué provient de Natural Earth (domaine public,
+    <https://www.naturalearthdata.com/>) ; les limites des provinces
+    proviennent du COD-AB, les limites administratives officielles de
+    référence diffusées par OCHA (<https://data.humdata.org/dataset/cod-ab-cod>),
+    téléchargées au premier appel puis mises en cache localement, avec la
+    base 'GADM' (<https://gadm.org>, usage non commercial) en dernier
+    recours via le paquet 'geodata'.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Language: fr
+Depends:
+    R (>= 3.5)
+Imports:
+    ggplot2,
+    leaflet,
+    rlang,
+    sf,
+    stringi
+Suggests:
+    curl,
+    geodata,
+    withr,
+    knitr,
+    rmapshaper,
+    rmarkdown,
+    spelling,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+LazyData: true
+URL: https://github.com/Peretsnkoji/rdcGeoR,
+    https://peretsnkoji.github.io/rdcGeoR/
+BugReports: https://github.com/Peretsnkoji/rdcGeoR/issues
